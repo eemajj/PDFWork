@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PDFWork Editor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">PDFWork</p>
+        <h1>แก้ไขหน้า PDF ผ่านหน้า UI</h1>
+        <p class="subtitle">อัปโหลดไฟล์ PDF แล้วเลือกตัดหน้า เรียงหน้าใหม่ หรือหมุนหน้าได้ทุกองศาในขั้นตอนเดียว</p>
+      </section>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="alerts" role="alert">
+            {% for message in messages %}
+              <p>{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form class="card" action="{{ url_for('edit') }}" method="post" enctype="multipart/form-data">
+        <label class="upload">
+          <span>เลือกไฟล์ PDF</span>
+          <input type="file" name="pdf" accept="application/pdf,.pdf" required>
+        </label>
+
+        <div class="grid">
+          <label>
+            เก็บเฉพาะหน้า
+            <input name="keep" placeholder="เช่น 1,3-5">
+            <small>เว้นว่างไว้ถ้าต้องการใช้ทุกหน้า</small>
+          </label>
+          <label>
+            ตัดหน้าที่ไม่ใช้
+            <input name="delete" placeholder="เช่น 2,4-6">
+            <small>ลบจากเลขหน้าต้นฉบับ</small>
+          </label>
+          <label>
+            เรียงหน้าใหม่
+            <input name="order" placeholder="เช่น 3,1,2 หรือ 5-1">
+            <small>ใช้แทน “เก็บเฉพาะหน้า” ถ้าต้องการกำหนดลำดับเอง</small>
+          </label>
+          <label>
+            หมุนกี่องศา
+            <input name="rotate" type="number" step="0.1" value="0">
+            <small>ใส่ได้ทุกองศา เช่น 90, 180, 37.5</small>
+          </label>
+          <label>
+            หมุนเฉพาะหน้า
+            <input name="rotate_pages" placeholder="เช่น 1,3">
+            <small>อ้างอิงเลขหน้าหลังตัด/เรียงแล้ว เว้นว่างเพื่อหมุนทุกหน้า</small>
+          </label>
+        </div>
+
+        <button type="submit">สร้าง PDF ใหม่</button>
+      </form>
+    </main>
+  </body>
+</html>
