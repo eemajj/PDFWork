@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdfwork"
+version = "0.1.0"
+description = "Command line PDF page editor for deleting, reordering, and rotating pages."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["flask>=3.0", "pypdf>=4.0"]
+
+[project.optional-dependencies]
+exe = ["pyinstaller>=6.0"]
+
+[project.scripts]
+pdfwork = "pdfwork.cli:main"
+pdfwork-ui = "pdfwork.web:app.run"
+pdfwork-app = "pdfwork.desktop:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pdfwork = ["templates/*.html", "static/*.css"]
